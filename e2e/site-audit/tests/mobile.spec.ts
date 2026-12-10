@@ -19,6 +19,7 @@ for (const target of PAGES) {
   const { name, path } = target;
 
   test(`Mobile — ${name}: no horizontal scroll`, async ({ basePage, page }) => {
+    expectKnownIssue(target, 'horizontal-scroll');
     await basePage.open(path);
     const overflow = await horizontalOverflow(page);
     expect(overflow, `page is ${overflow}px wider than the viewport`).toBeLessThanOrEqual(0);
@@ -26,6 +27,7 @@ for (const target of PAGES) {
   });
 
   test(`Mobile — ${name}: reflows without horizontal scroll at every breakpoint`, async ({ basePage, page }) => {
+    expectKnownIssue(target, 'reflow');
     const overflowing: string[] = [];
     for (const width of BREAKPOINTS) {
       await page.setViewportSize({ width, height: BREAKPOINT_HEIGHT });

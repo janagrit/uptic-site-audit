@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures';
+import { test, expect, knownBug } from '../../fixtures';
 
 // The booking bar keeps the stay at least MIN_NIGHTS long and opens an in-page reservation dialog.
 // No booking engine is wired up yet: the dialog itself says no booking or payment is made.
@@ -78,5 +78,16 @@ test.describe('E2E — Hotel 17 booking', () => {
     await page.keyboard.press('Escape');
 
     await expect(dialog).toBeHidden();
+  });
+
+  test('closing the reservation dialog returns focus to Check rates', async ({ page, hotel17Page }) => {
+    knownBug('FINDINGS #30: closing the reservation dialog drops focus to the page body');
+    await hotel17Page.checkRates.click();
+    await expect(hotel17Page.reserveDialog).toBeVisible();
+
+    await page.keyboard.press('Escape');
+
+    await expect(hotel17Page.reserveDialog).toBeHidden();
+    await expect(hotel17Page.checkRates).toBeFocused();
   });
 });
