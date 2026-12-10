@@ -61,6 +61,15 @@ export const TARGETS: Readonly<Record<string, AuditTarget>> = {
       { name: 'Contact', path: '/contact/' },
     ],
   },
+  // One-page hotel site on the Uptic preview host. Assets come from WordPress but /wp-json/ is 404,
+  // so it is 'generic': the WordPress API suites skip. Run with `npm run audit:hotel17`.
+  hotel17: {
+    id: 'hotel17',
+    name: 'Hotel 17 (preview)',
+    productionUrl: 'https://preview.uptichospitality.com/hotel-17/',
+    platform: 'generic',
+    pages: [{ name: 'Home', path: '/' }],
+  },
 };
 
 export const DEFAULT_TARGET_ID = 'uptic';

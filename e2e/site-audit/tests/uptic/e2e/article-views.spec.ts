@@ -1,8 +1,8 @@
-import { test, expect } from '../../fixtures';
-import { ADMIN_AJAX, ARTICLE_VIEW_ACTION, formBody, isAction } from '../../network/endpoints';
-import { interceptAction } from '../../network/mocks';
-import { VIEW_DELAY_MS } from '../../page-objects/ArticlePage';
-import { SAMPLE_ARTICLE_SLUG } from '../../targets';
+import { test, expect } from '../../../fixtures';
+import { ADMIN_AJAX, ARTICLE_VIEW_ACTION, formBody, isAction } from '../../../network/endpoints';
+import { interceptAction } from '../../../network/mocks';
+import { VIEW_DELAY_MS } from '../../../page-objects/ArticlePage';
+import { SAMPLE_ARTICLE_SLUG } from '../../../targets';
 
 // views.js (uptic-insights) POSTs one view to admin-ajax after 5 s of visibility,
 // unless Global Privacy Control or Do Not Track is on. The clock is faked to avoid real waits.

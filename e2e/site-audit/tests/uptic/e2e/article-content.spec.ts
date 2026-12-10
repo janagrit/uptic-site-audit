@@ -1,5 +1,5 @@
-import { test, expect } from '../../fixtures';
-import { SAMPLE_ARTICLE_SLUG } from '../../targets';
+import { test, expect } from '../../../fixtures';
+import { SAMPLE_ARTICLE_SLUG } from '../../../targets';
 
 // API ↔ UI consistency: what the REST API says about a post is what the page shows.
 test.describe('E2E — Article matches the API', () => {

@@ -1,5 +1,5 @@
-import { test, expect } from '../../fixtures';
-import type { NavItem } from '../../page-objects/SiteHeader';
+import { test, expect } from '../../../fixtures';
+import type { NavItem } from '../../../page-objects/SiteHeader';
 
 const NAV_DESTINATIONS: ReadonlyArray<{ item: NavItem; path: RegExp }> = [
   { item: 'About Uptic', path: /\/about-uptic\/$/ },

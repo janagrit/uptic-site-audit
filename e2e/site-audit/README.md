@@ -16,12 +16,12 @@ Testing production rather than a test environment shapes most of the design:
 | Layer | What it checks | Where |
 |---|---|---|
 | Unit | The framework itself: reporter verdict, baseline rules, write guard, URL parsing, schemas, a11y and perf rules | `tests/unit/` |
-| API contract | WP REST: schemas, pagination, invalid parameters, status codes, content types, error envelopes | `tests/api/posts.spec.ts` |
-| Security | HSTS, CSP, nosniff, framing, cookies, version disclosure, REST exposure, user enumeration, output escaping (all GET) | `tests/api/security.spec.ts` |
-| Smoke / E2E | Navigation, search, 404, contact form, article view counter, no-JavaScript fallback, API ↔ page consistency | `tests/smoke/`, `tests/e2e/` |
+| API contract | WP REST: schemas, pagination, invalid parameters, status codes, content types, error envelopes | `tests/uptic/api/posts.spec.ts` |
+| Security | HSTS, CSP, nosniff, framing, cookies, version disclosure, REST exposure, user enumeration, output escaping (all GET) | `tests/uptic/api/security.spec.ts` |
+| Smoke / E2E | Navigation, search, 404, contact form, article view counter, no-JavaScript fallback, API ↔ page consistency | `tests/uptic/smoke/`, `tests/uptic/e2e/` |
 | Accessibility | axe WCAG 2.2 AA, alt text quality, decorative images, accessible names, keyboard and focus visibility, heading order, form labels, errors and announcements | `tests/accessibility.spec.ts` |
 | SEO, links, page health | Titles, descriptions, canonical, Open Graph, JSON-LD, robots, broken links, failing assets, JS errors | `tests/*.spec.ts` |
-| Mobile, visual | Reflow at 320–1024 px, touch targets (WCAG 2.5.8), form usability; deterministic screenshots of key components | `tests/mobile.spec.ts`, `tests/visual*.spec.ts` |
+| Mobile, visual | Reflow at 320–1024 px, touch targets (WCAG 2.5.8), form usability; deterministic screenshots of key components | `tests/mobile.spec.ts`, `tests/uptic/visual*.spec.ts` |
 | Performance (separate) | Lab LCP and load-time CLS, a single-click interaction-latency proxy (not INP), page weight, image optimization, budgets, history | `perf/` |
 
 What a tool cannot judge (does this alt text describe the image?) is listed in
@@ -68,7 +68,7 @@ reporters/
   findings.ts         test outcomes → findings with severity, page, evidence, remediation
   summary-table.ts    console table and GitHub step summary (rendering only)
 perf/                 performance module, own config (playwright.perf.config.ts)
-tests/                unit/, api/, smoke/, e2e/, audits (*.spec.ts)
+tests/                shared audits (*.spec.ts), uptic/ (api, smoke, e2e, visual), hotel17/, unit/
 tools/lint/           ESLint toolchain (own package.json)
 ```
 

@@ -1,10 +1,10 @@
-import { test, expect } from '../fixtures';
-import { SCREENSHOT_OPTIONS, settle } from '../audits/visual';
-import { SAMPLE_ARTICLE_SLUG } from '../targets';
+import { test, expect } from '../../fixtures';
+import { SCREENSHOT_OPTIONS, settle } from '../../audits/visual';
+import { SAMPLE_ARTICLE_SLUG } from '../../targets';
 
-// Baselines live in tests/visual.spec.ts-snapshots/, one per OS (fonts render differently): darwin locally, linux in CI.
+// Baselines live in tests/uptic/visual.spec.ts-snapshots/, one per OS (fonts render differently): darwin locally, linux in CI.
 // After an intentional site change, refresh both: npm run test:visual:update and npm run test:visual:update:linux.
-// To add a new screenshot without touching existing ones: npx playwright test tests/visual --update-snapshots=missing
+// To add a new screenshot without touching existing ones: npx playwright test tests/uptic/visual --update-snapshots=missing
 // How the screenshots are kept deterministic: audits/visual.ts.
 
 test.use({ reducedMotion: 'reduce' });

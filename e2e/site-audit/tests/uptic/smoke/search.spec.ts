@@ -1,5 +1,5 @@
-import { test, expect, knownBug } from '../../fixtures';
-import { SAMPLE_ARTICLE_SLUG } from '../../targets';
+import { test, expect, knownBug } from '../../../fixtures';
+import { SAMPLE_ARTICLE_SLUG } from '../../../targets';
 
 const HTTP_FORBIDDEN = 403;
 

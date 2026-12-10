@@ -1,7 +1,7 @@
 import type { APIResponse } from '@playwright/test';
-import { apiTest as test, expect, knownBug, requirePlatform } from '../../fixtures';
-import { parseContract, restIndexSchema } from '../../api/schemas';
-import { PAGES, siteUrl } from '../../targets';
+import { apiTest as test, expect, knownBug, requirePlatform } from '../../../fixtures';
+import { parseContract, restIndexSchema } from '../../../api/schemas';
+import { PAGES, siteUrl } from '../../../targets';
 
 // Every probe here is a GET (the `request` fixture refuses anything else). Payloads that look
 // hostile are inert markup sent in a query string or path, never stored anywhere.

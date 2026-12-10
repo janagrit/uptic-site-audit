@@ -1,6 +1,6 @@
-import { apiTest as test, expect, requirePlatform } from '../../fixtures';
-import { POST_FIELDS, invalidParamSchema, paginationOf, parseContract, parseLinkHeader, postSchema, restErrorSchema } from '../../api/schemas';
-import { SAMPLE_ARTICLE_SLUG } from '../../targets';
+import { apiTest as test, expect, requirePlatform } from '../../../fixtures';
+import { POST_FIELDS, invalidParamSchema, paginationOf, parseContract, parseLinkHeader, postSchema, restErrorSchema } from '../../../api/schemas';
+import { SAMPLE_ARTICLE_SLUG } from '../../../targets';
 
 const MAX_PER_PAGE = 100;
 /** Small pages, so pagination is exercised with the blog's handful of posts. */

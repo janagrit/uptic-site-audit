@@ -1,8 +1,8 @@
-import { test, expect } from '../../fixtures';
-import { ADMIN_POST, CONTACT_ACTION, formBody } from '../../network/endpoints';
-import { interceptAction } from '../../network/mocks';
-import type { Inquiry } from '../../page-objects/ContactPage';
-import { siteUrl } from '../../targets';
+import { test, expect } from '../../../fixtures';
+import { ADMIN_POST, CONTACT_ACTION, formBody } from '../../../network/endpoints';
+import { interceptAction } from '../../../network/mocks';
+import type { Inquiry } from '../../../page-objects/ContactPage';
+import { siteUrl } from '../../../targets';
 
 // The form posts to production's admin-post.php, so every test intercepts it. Nothing is ever sent.
 const INQUIRY: Inquiry = {

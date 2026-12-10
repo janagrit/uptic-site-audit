@@ -1,4 +1,4 @@
-import { test, expect } from '../../fixtures';
+import { test, expect } from '../../../fixtures';
 
 test.describe('Smoke — Home', () => {
   test('loads successfully with the hero heading', async ({ homePage }) => {
