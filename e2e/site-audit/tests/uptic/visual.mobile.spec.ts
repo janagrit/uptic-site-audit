@@ -1,7 +1,7 @@
-import { test, expect } from '../fixtures';
-import { SCREENSHOT_OPTIONS, settle } from '../audits/visual';
+import { test, expect } from '../../fixtures';
+import { SCREENSHOT_OPTIONS, settle } from '../../audits/visual';
 
-// Mobile project (Pixel 7). Baselines in tests/visual.mobile.spec.ts-snapshots/, per OS like visual.spec.ts.
+// Mobile project (Pixel 7). Baselines in tests/uptic/visual.mobile.spec.ts-snapshots/, per OS like visual.spec.ts.
 
 test.use({ reducedMotion: 'reduce' });
 

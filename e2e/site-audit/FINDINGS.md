@@ -57,6 +57,21 @@ Next: #5, #14 and #7 (content), then #11 and #19.
 | 14 | Home | No proof above the fold (logos, numbers, testimonial) | High | Add one row under the hero: 4–6 client logos, one headline number, or a one-line testimonial | open |
 | 15 | Home | Hero CTA "Discover more" is vague | Medium | Use a specific label: "See how we work" (scrolls) or "View case studies" (links) | open |
 
+## Hotel 17 (preview)
+
+Target `hotel17`: https://preview.uptichospitality.com/hotel-17/, a one-page site still in preview, so some of these may be unfinished work rather than defects; confirm with whoever builds it before reporting. Found 2026-12-10 by `npm run audit:hotel17` and checked by hand in a browser the same day (element measurements, computed styles, DOM).
+
+| # | Page | Finding | Severity | Recommendation | Status |
+|---|------|---------|----------|----------------|--------|
+| 25 | Hotel 17 | On phones the page scrolls sideways: the header row (`header > div.wrap.top`: logo, menu links, phone, "Book direct", menu button) is 491 px wide on a 412 px screen (Pixel 7), 79 px too wide; at 320 px it is 56 px too wide. The menu button ends at 475 px, so it is partly off screen, and it is the only way to the menu on a phone (WCAG 1.4.10) | High | Hide the inline menu links and phone number below the tablet breakpoint so only logo, "Book direct" and the menu button remain, or let the row wrap; then check 320–414 px | open |
+| 26 | Hotel 17 | The page has no `<title>` element at all, not in the HTML and not added by script, so browser tabs, bookmarks and search results show the bare URL. Reproduce with `curl -s https://preview.uptichospitality.com/hotel-17/ \| grep -i '<title'` (no output) | High | Add a title of ≤60 chars, e.g. "Hotel 17 NYC · Rooms near Union Square, Manhattan" | open |
+| 27 | Hotel 17 | The "17" in the footer's "Hotel 17" (`footer#contact em`) is `#9a3352` on `#3a2a27`: 1.92:1 at 52.7 px bold; large text needs 3:1 (WCAG 1.4.3) | Medium | Use a lighter accent on the dark footer, e.g. the hero's rose tone lightened until it reaches ≥3:1 | open |
+| 28 | Hotel 17 | Reviews: the Google rating card `article.plat-sum` has `role="listitem"`, but its container `#revRow` has no `role="list"`, so screen readers announce an orphan list item (axe `aria-required-parent`, critical; WCAG 1.3.1) | Medium | Add `role="list"` to `#revRow`, or drop `role="listitem"` from the cards | open |
+| 29 | Hotel 17 | No JSON-LD structured data, so Google gets no `Hotel` schema (name, address, phone, rating) for rich results | Medium | Add a `Hotel` JSON-LD block with name, address (225 East 17th Street, New York, NY 10003), telephone, url and aggregateRating | open |
+| 30 | Hotel 17 | Closing the reservation dialog (Escape or ×) leaves keyboard focus on `<body>` instead of returning it to "Check rates" (or "Book direct"), so keyboard and screen-reader users are thrown back to the top of the page (WCAG 2.4.3) | Medium | In the dialog's close handler, call `.focus()` on the element that opened it | open |
+| 31 | Hotel 17 | Tabbing from the top reaches the booking bar's Arrival field (`#arr`, all its date parts) while it is still below the fold, and the page does not scroll to it: at 1280×720 the focused field sits at 754 px with the page at scroll 0 (934 px at 1440×900), so keyboard users lose sight of focus (WCAG 2.4.11). Reproduced by hand with reduced motion on 2026-12-10 | Medium | Let the browser scroll focused fields into view (look for scroll locking on the hero scene), or add a `focusin` handler on `#bookForm` that calls `scrollIntoView({ block: 'nearest' })` | open |
+
+
 ## How to fix
 
 All fixes are made in WordPress admin, not in this repo.

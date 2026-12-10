@@ -54,7 +54,7 @@ audits/         generic accessibility rules/probes, visual stabilisation
 perf/           performance audit (own config)
 docs/           MANUAL-CHECKS.md
 tools/lint/     ESLint with its own TypeScript 5 (the suite uses TypeScript 7)
-tests/          audits (*.spec.ts), smoke/, e2e/, api/, unit/
+tests/          shared audits (*.spec.ts, every target), uptic/ (smoke, e2e, api, visual, contact form), hotel17/, unit/
 ```
 
 ## Conventions

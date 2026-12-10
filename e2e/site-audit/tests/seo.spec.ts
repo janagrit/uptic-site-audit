@@ -43,6 +43,7 @@ for (const target of PAGES) {
     });
 
     test('has JSON-LD structured data', async ({ page }) => {
+      expectKnownIssue(target, 'json-ld');
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
       expect(blocks.length).toBeGreaterThan(0);
       for (const block of blocks) {

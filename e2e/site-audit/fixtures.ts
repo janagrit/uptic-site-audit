@@ -5,6 +5,7 @@ import { ArticlePage } from './page-objects/ArticlePage';
 import { BasePage } from './page-objects/BasePage';
 import { ContactPage } from './page-objects/ContactPage';
 import { HomePage } from './page-objects/HomePage';
+import { Hotel17Page } from './page-objects/Hotel17Page';
 import { SearchPage } from './page-objects/SearchPage';
 import { SiteHeader } from './page-objects/SiteHeader';
 import { BASE_URL, PRODUCTION_URL, TARGET, type Platform } from './targets';
@@ -19,6 +20,7 @@ interface AuditFixtures {
   contactPage: ContactPage;
   articlePage: ArticlePage;
   siteHeader: SiteHeader;
+  hotel17Page: Hotel17Page;
   wpApi: WpApi;
   /** Uncaught JavaScript errors thrown by the page during the test. */
   pageErrors: string[];
@@ -44,6 +46,7 @@ export const test = base.extend<AuditFixtures>({
   contactPage: async ({ page }, use) => use(new ContactPage(page)),
   articlePage: async ({ page }, use) => use(new ArticlePage(page)),
   siteHeader: async ({ page }, use) => use(new SiteHeader(page)),
+  hotel17Page: async ({ page }, use) => use(new Hotel17Page(page)),
   wpApi: async ({ request }, use) => use(new WpApi(request)),
   pageErrors: async ({ page }, use) => {
     const errors: string[] = [];

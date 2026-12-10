@@ -1,5 +1,5 @@
-import { apiTest as test, expect } from '../../fixtures';
-import { IS_PRODUCTION, PRODUCTION_URL, siteUrl } from '../../targets';
+import { apiTest as test, expect } from '../../../fixtures';
+import { IS_PRODUCTION, PRODUCTION_URL, siteUrl } from '../../../targets';
 
 const CANONICAL_HOME = PRODUCTION_URL;
 const NON_CANONICAL_HOMES: readonly string[] = ['http://uptichospitality.com/', 'https://www.uptichospitality.com/'];

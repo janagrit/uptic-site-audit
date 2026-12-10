@@ -1,4 +1,4 @@
-import { test, expect, knownBug } from '../../fixtures';
+import { test, expect, knownBug } from '../../../fixtures';
 
 // If the JS bundle fails or is blocked, visitors must still read the page, move around and reach out.
 const KEY_PAGES: readonly string[] = ['/about-uptic/', '/case-studies/', '/insights/', '/contact/'];

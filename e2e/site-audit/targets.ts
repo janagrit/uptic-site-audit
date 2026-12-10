@@ -21,7 +21,10 @@ export type AuditCheck =
   | 'heading-order'
   | 'focus-visible'
   | 'image-alt-quality'
-  | 'touch-targets';
+  | 'touch-targets'
+  | 'json-ld'
+  | 'horizontal-scroll'
+  | 'reflow';
 
 export interface AuditPage {
   readonly name: string;
@@ -59,6 +62,28 @@ export const TARGETS: Readonly<Record<string, AuditTarget>> = {
         knownIssues: { 'focus-visible': 'FINDINGS #24: search field has no visible focus indicator' },
       },
       { name: 'Contact', path: '/contact/' },
+    ],
+  },
+  // One-page hotel site on the Uptic preview host. Assets come from WordPress but /wp-json/ is 404,
+  // so it is 'generic': the WordPress API suites skip. Run with `npm run audit:hotel17`.
+  hotel17: {
+    id: 'hotel17',
+    name: 'Hotel 17 (preview)',
+    productionUrl: 'https://preview.uptichospitality.com/hotel-17/',
+    platform: 'generic',
+    pages: [
+      {
+        name: 'Home',
+        path: '/',
+        knownIssues: {
+          'horizontal-scroll': 'FINDINGS #25: header row is wider than a phone screen',
+          reflow: 'FINDINGS #25: header row is wider than a phone screen',
+          'title-length': 'FINDINGS #26: page has no <title>',
+          axe: 'FINDINGS #27: footer "17" contrast 1.92:1 (also #28: role="listitem" outside a list)',
+          'json-ld': 'FINDINGS #29: no JSON-LD structured data',
+          'focus-visible': 'FINDINGS #31: focused Arrival field stays below the fold',
+        },
+      },
     ],
   },
 };
